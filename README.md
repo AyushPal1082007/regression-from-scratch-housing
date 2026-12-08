@@ -167,6 +167,6 @@ It demonstrates how Gradient Descent and the Normal Equation work, how preproces
 
 ---
 
-**Author:** Your Name
+**Author:** Ayush Pal
 
 **Tools:** Python | NumPy | Pandas | Scikit-learn | Matplotlib | Seaborn
