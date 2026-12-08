@@ -1,20 +1,26 @@
-# Linear Regression from Scratch and Using Scikit-learn
+# Linear and Logistic Regression from Scratch and Using Scikit-learn
 
 ## Overview
 
-This project explores the implementation of Linear Regression using different approaches, including building the algorithm from scratch and using Scikit-learn.
+This project explores two fundamental Machine Learning algorithms: Linear Regression and Logistic Regression.
 
-The project uses the California Housing dataset to understand how different features influence house prices and how Linear Regression can be used for prediction.
+Both algorithms are implemented from scratch using NumPy and compared with their Scikit-learn implementations.
+
+The project uses the California Housing dataset to predict house values using Linear Regression and classify houses into high-value and low-value categories using Logistic Regression.
+
+It focuses on understanding the mathematics behind both algorithms, Gradient Descent, model evaluation and the differences between custom implementations and Scikit-learn.
 
 ## Objectives
 
-- Understand the working of Linear Regression.
-- Implement Linear Regression from scratch using Gradient Descent.
-- Implement Linear Regression using the Normal Equation.
+- Understand Linear Regression and Logistic Regression.
+- Implement both algorithms from scratch using NumPy.
+- Understand Gradient Descent and weight updates.
+- Implement the Normal Equation for Linear Regression.
 - Compare custom implementations with Scikit-learn.
-- Understand the impact of learning rates.
-- Evaluate regression models using different performance metrics.
-- Visualize predictions and model performance.
+- Understand the effect of different learning rates.
+- Apply feature scaling and data preprocessing.
+- Evaluate regression and classification models.
+- Visualize model performance and training progress.
 
 ## Technologies Used
 
@@ -32,104 +38,189 @@ The project uses the California Housing dataset to understand how different feat
 
 The dataset is obtained using Scikit-learn's built-in `fetch_california_housing()` function.
 
-It contains information about California housing districts.
+### Dataset Information
 
-### Important Features
+- Total Samples: 20,640
+- Features: 8
+- Target: Median House Value
 
-- MedInc: Median income
-- HouseAge: Average house age
-- AveRooms: Average number of rooms
-- AveBedrms: Average number of bedrooms
-- Population: District population
-- AveOccup: Average household occupancy
-- Latitude: Geographic latitude
-- Longitude: Geographic longitude
+### Features
 
-**Target Variable:** `MedHouseVal` (Median house value)
+- MedInc: Median Income
+- HouseAge: Average House Age
+- AveRooms: Average Number of Rooms
+- AveBedrms: Average Number of Bedrooms
+- Population: District Population
+- AveOccup: Average Household Occupancy
+- Latitude: Geographic Latitude
+- Longitude: Geographic Longitude
+
+**Target Variable:** `MedHouseVal`
 
 ## Project Workflow
 
-### 1. Data Exploration
+### 1. Data Exploration and Preprocessing
 
 - Loaded the California Housing dataset.
-- Checked dataset shape and information.
-- Explored statistical summaries.
-- Visualized target variable distribution.
-- Identified outliers using boxplots.
-- Created a correlation heatmap.
-- Explored relationships between features and house prices.
-
-### 2. Data Preprocessing
-
-- Removed observations with capped house values.
-- Separated independent and dependent variables.
-- Split the dataset into training and testing sets.
-- Handled extreme values.
+- Explored dataset shape and information.
+- Removed observations with capped house values (5.0).
+- Separated features and target variable.
+- Split data into training and testing sets (80:20).
+- Handled extreme values using 99th percentile capping.
 - Applied StandardScaler to numerical features.
+- Avoided data leakage by fitting the scaler only on training data.
 
-### 3. Linear Regression from Scratch
+### 2. Linear Regression from Scratch
 
-Implemented a custom Linear Regression model using Gradient Descent.
+Implemented Linear Regression using NumPy and Gradient Descent.
 
-Concepts covered:
+#### Concepts Covered
 
-- Weight initialization
-- Bias initialization
-- Prediction function
+- Weight and bias initialization
+- Prediction using linear equations
 - Mean Squared Error cost function
 - Gradient calculation
 - Weight updates
+- Bias updates
 - Learning rate
-- Cost history
+- Cost history visualization
 
-### 4. Normal Equation
+The model learns the relationship between housing features and median house values by minimizing prediction errors.
 
-Implemented Linear Regression using the Normal Equation.
+### 3. Linear Regression Using Normal Equation
 
-This approach calculates the optimal coefficients mathematically without iterative gradient updates.
+Implemented the Normal Equation to calculate model coefficients directly without iterative Gradient Descent.
 
-### 5. Linear Regression Using Scikit-learn
+Formula:
 
-Used Scikit-learn's `LinearRegression()` to train another model on the same dataset.
+`θ = (XᵀX)⁻¹Xᵀy`
+
+The implementation uses the pseudo-inverse for numerical stability.
 
 Compared the coefficients obtained from:
 
 - Gradient Descent
 - Normal Equation
-- Scikit-learn
+- Scikit-learn Linear Regression
 
-### 6. Model Evaluation
+### 4. Learning Rate Experiment
 
-Implemented regression evaluation metrics manually and compared them with Scikit-learn.
+Experimented with different learning rates:
 
-Metrics include:
+- 0.001
+- 0.01
+- 0.1
+- 0.5
+
+Visualized the cost reduction over iterations to understand how learning rate affects convergence.
+
+### 5. Linear Regression Using Scikit-learn
+
+Implemented Linear Regression using:
+
+`LinearRegression()`
+
+Compared the learned coefficients and predictions with the custom implementation.
+
+### 6. Linear Regression Evaluation
+
+Implemented evaluation metrics manually and compared them with Scikit-learn.
+
+Metrics:
 
 - Mean Squared Error (MSE)
+- Root Mean Squared Error (RMSE)
 - Mean Absolute Error (MAE)
-- R-squared (R2)
+- R-squared (R²)
+
+### 7. Logistic Regression: Binary Classification
+
+Converted the continuous house value target into two classes using the median training house value.
+
+Class labels:
+
+- 0: Low-value houses
+- 1: High-value houses
+
+Implemented Logistic Regression from scratch using NumPy.
+
+#### Concepts Covered
+
+- Sigmoid activation function
+- Probability prediction
+- Binary Cross-Entropy loss
+- Gradient Descent
+- Weight and bias updates
+- Classification threshold (0.5)
+- Loss history visualization
+
+### 8. Logistic Regression Using Scikit-learn
+
+Implemented Logistic Regression using Scikit-learn's `LogisticRegression()`.
+
+Disabled regularization using `penalty=None` to make the comparison closer to the custom implementation.
+
+Compared the learned coefficients between both approaches.
+
+### 9. Logistic Regression Evaluation
+
+Implemented classification metrics manually and compared them with Scikit-learn.
+
+Metrics:
+
+- Accuracy
+- Precision
+- Recall
+- F1-Score
+
+Also generated:
+
+- Confusion Matrix
+- ROC Curve
+- ROC-AUC
+- Prediction probability comparisons
+
+## Results
+
+### Linear Regression Results
+
+| Metric | From Scratch | Scikit-learn |
+|---|---:|---:|
+| MSE | 0.3699 | 0.3699 |
+| RMSE | 0.6082 | 0.6082 |
+| MAE | 0.4546 | 0.4546 |
+| R² | 0.6142 | 0.6142 |
+
+The custom Gradient Descent implementation produced results very close to Scikit-learn and the Normal Equation.
+
+### Logistic Regression Results
+
+| Metric | From Scratch | Scikit-learn |
+|---|---:|---:|
+| Accuracy | 0.8270 | 0.8328 |
+| Precision | 0.8209 | 0.8207 |
+| Recall | 0.8302 | 0.8457 |
+| F1-Score | 0.8256 | 0.8330 |
+
+Scikit-learn achieved slightly better overall classification performance, while both implementations produced comparable results.
 
 ## Visualizations
 
-- Target variable distribution
-- Feature boxplots
+The notebook includes:
+
+- Dataset exploration plots
 - Correlation heatmap
-- Income vs house price scatter plot
-- Geographic house price distribution
-- Gradient Descent cost curves
+- Feature distribution plots
+- Gradient Descent cost curve
 - Learning rate comparison
 - Regression coefficient comparison
-- Actual vs predicted values
+- Actual vs Predicted values
 - Residual analysis
-
-## Key Learnings
-
-- Understanding how Linear Regression works internally.
-- Implementing Gradient Descent without relying on built-in regression models.
-- Understanding the Normal Equation.
-- Learning how learning rates affect convergence.
-- Understanding the importance of feature scaling.
-- Comparing custom implementations with Scikit-learn.
-- Evaluating regression models using MSE, MAE and R2.
+- Sigmoid activation function
+- Logistic Regression loss curve
+- Classification performance comparison
+- Confusion Matrix
+- ROC Curve
 
 ## Installation and Setup
 
@@ -151,22 +242,43 @@ Install the required libraries:
 pip install numpy pandas matplotlib seaborn scikit-learn jupyter
 ```
 
+## Running the Project
+
 Start Jupyter Notebook:
 
 ```bash
 jupyter notebook
 ```
 
-Open the notebook and execute the cells sequentially.
+Open the notebook:
+
+`Implementation_of_regression_from_scratch_and_via_scikit_learn.ipynb`
+
+Run the cells sequentially to explore data preprocessing, model implementation, training, evaluation and visualization.
+
+## Key Learnings
+
+- Understanding the difference between regression and classification.
+- Implementing Linear Regression using Gradient Descent.
+- Understanding the Normal Equation.
+- Implementing Logistic Regression using the Sigmoid function.
+- Understanding Binary Cross-Entropy loss.
+- Learning how learning rates affect convergence.
+- Implementing machine learning algorithms without relying entirely on built-in models.
+- Comparing custom implementations with Scikit-learn.
+- Evaluating regression and classification models using appropriate metrics.
 
 ## Conclusion
 
-This project provides a practical understanding of Linear Regression by implementing the algorithm from scratch and comparing it with Scikit-learn.
+This project provides a practical understanding of Linear Regression and Logistic Regression by implementing both algorithms from scratch and comparing them with Scikit-learn.
 
-It demonstrates how Gradient Descent and the Normal Equation work, how preprocessing affects model performance, and how regression metrics help evaluate predictions.
+It demonstrates how Gradient Descent optimizes model parameters, how the Normal Equation calculates regression coefficients, and how Logistic Regression uses probabilities for binary classification.
+
+The project highlights the importance of understanding the mathematical foundations behind Machine Learning algorithms rather than simply using pre-built libraries.
 
 ---
 
 **Author:** Ayush Pal
+
 
 **Tools:** Python | NumPy | Pandas | Scikit-learn | Matplotlib | Seaborn
