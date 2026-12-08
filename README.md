@@ -1,58 +1,172 @@
-# Regression and Logistic Regression from Scratch
+# Linear Regression from Scratch and Using Scikit-learn
 
-Linear regression and logistic regression implemented with **NumPy only**, then compared against **scikit-learn** on the California Housing dataset. Built in Google Colab.
+## Overview
 
+This project explores the implementation of Linear Regression using different approaches, including building the algorithm from scratch and using Scikit-learn.
 
+The project uses the California Housing dataset to understand how different features influence house prices and how Linear Regression can be used for prediction.
 
----
+## Objectives
 
-## Objective
-Understand how regression models work internally by writing the algorithms by hand (gradient descent, cost functions, metrics), then verify them against scikit-learn.
+- Understand the working of Linear Regression.
+- Implement Linear Regression from scratch using Gradient Descent.
+- Implement Linear Regression using the Normal Equation.
+- Compare custom implementations with Scikit-learn.
+- Understand the impact of learning rates.
+- Evaluate regression models using different performance metrics.
+- Visualize predictions and model performance.
+
+## Technologies Used
+
+- Python
+- NumPy
+- Pandas
+- Matplotlib
+- Seaborn
+- Scikit-learn
+- Jupyter Notebook
 
 ## Dataset
-**California Housing**, loaded directly with `sklearn.datasets.fetch_california_housing`, so no download is needed.
 
-| Task | Target |
-|---|---|
-| Regression | `MedHouseVal`, median house price (units of $100,000) |
-| Classification | High value (1) vs low value (0), where high means price above the median |
+**California Housing Dataset**
 
-## Workflow
+The dataset is obtained using Scikit-learn's built-in `fetch_california_housing()` function.
 
-1. **EDA**: price distribution, outliers, correlation heatmap, income vs price, location map coloured by price
-2. **Preprocessing**: remove capped prices (>= 5.0), clip outliers at the 99th percentile, train/test split, standardize features (needed for gradient descent)
-3. **Linear regression from scratch**: gradient descent with MSE cost, plus the **normal equation**
-4. **Learning rate experiment**: cost curves for different step sizes
-5. **Linear regression with scikit-learn**: weight comparison across all three methods
-6. **Regression metrics** (MSE, RMSE, MAE, R2) written by hand and checked against sklearn
-7. **Logistic regression from scratch**: sigmoid, binary cross-entropy, gradient descent
-8. **Logistic regression with scikit-learn** (`penalty=None` for a fair comparison)
-9. **Classification metrics** (accuracy, precision, recall, F1) by hand, plus confusion matrices and ROC curves
+It contains information about California housing districts.
 
-## Key Findings
-- Gradient descent, the normal equation and scikit-learn give nearly identical weights.
-- Feature scaling is essential for gradient descent to converge quickly.
-- The learning rate matters: too small is slow, too large can diverge.
-- Logistic regression outputs probabilities, and a 0.5 threshold turns them into classes.
-- Tiny differences from scikit-learn are expected because it uses a different optimizer.
+### Important Features
 
-## Tech Stack
-Python, NumPy, pandas, scikit-learn, Matplotlib, Seaborn
+- MedInc: Median income
+- HouseAge: Average house age
+- AveRooms: Average number of rooms
+- AveBedrms: Average number of bedrooms
+- Population: District population
+- AveOccup: Average household occupancy
+- Latitude: Geographic latitude
+- Longitude: Geographic longitude
 
+**Target Variable:** `MedHouseVal` (Median house value)
 
-**Locally**
+## Project Workflow
+
+### 1. Data Exploration
+
+- Loaded the California Housing dataset.
+- Checked dataset shape and information.
+- Explored statistical summaries.
+- Visualized target variable distribution.
+- Identified outliers using boxplots.
+- Created a correlation heatmap.
+- Explored relationships between features and house prices.
+
+### 2. Data Preprocessing
+
+- Removed observations with capped house values.
+- Separated independent and dependent variables.
+- Split the dataset into training and testing sets.
+- Handled extreme values.
+- Applied StandardScaler to numerical features.
+
+### 3. Linear Regression from Scratch
+
+Implemented a custom Linear Regression model using Gradient Descent.
+
+Concepts covered:
+
+- Weight initialization
+- Bias initialization
+- Prediction function
+- Mean Squared Error cost function
+- Gradient calculation
+- Weight updates
+- Learning rate
+- Cost history
+
+### 4. Normal Equation
+
+Implemented Linear Regression using the Normal Equation.
+
+This approach calculates the optimal coefficients mathematically without iterative gradient updates.
+
+### 5. Linear Regression Using Scikit-learn
+
+Used Scikit-learn's `LinearRegression()` to train another model on the same dataset.
+
+Compared the coefficients obtained from:
+
+- Gradient Descent
+- Normal Equation
+- Scikit-learn
+
+### 6. Model Evaluation
+
+Implemented regression evaluation metrics manually and compared them with Scikit-learn.
+
+Metrics include:
+
+- Mean Squared Error (MSE)
+- Mean Absolute Error (MAE)
+- R-squared (R2)
+
+## Visualizations
+
+- Target variable distribution
+- Feature boxplots
+- Correlation heatmap
+- Income vs house price scatter plot
+- Geographic house price distribution
+- Gradient Descent cost curves
+- Learning rate comparison
+- Regression coefficient comparison
+- Actual vs predicted values
+- Residual analysis
+
+## Key Learnings
+
+- Understanding how Linear Regression works internally.
+- Implementing Gradient Descent without relying on built-in regression models.
+- Understanding the Normal Equation.
+- Learning how learning rates affect convergence.
+- Understanding the importance of feature scaling.
+- Comparing custom implementations with Scikit-learn.
+- Evaluating regression models using MSE, MAE and R2.
+
+## Installation and Setup
+
+Clone the repository:
+
 ```bash
-git clone https://github.com/YOUR_USERNAME/regression-from-scratch-housing.git
-cd regression-from-scratch-housing
-pip install -r requirements.txt
+git clone <repository-url>
+```
+
+Navigate to the project directory:
+
+```bash
+cd <repository-folder>
+```
+
+Install the required libraries:
+
+```bash
+pip install numpy pandas matplotlib seaborn scikit-learn jupyter
+```
+
+Start Jupyter Notebook:
+
+```bash
 jupyter notebook
 ```
 
-`requirements.txt`
-```
-numpy
-pandas
-matplotlib
-seaborn
-scikit-learn
-```
+Open the notebook and execute the cells sequentially.
+
+## Conclusion
+
+This project provides a practical understanding of Linear Regression by implementing the algorithm from scratch and comparing it with Scikit-learn.
+
+It demonstrates how Gradient Descent and the Normal Equation work, how preprocessing affects model performance, and how regression metrics help evaluate predictions.
+
+---
+
+**Author:** Your Name
+
+**Tools:** Python | NumPy | Pandas | Scikit-learn | Matplotlib | Seaborn
